@@ -69,6 +69,15 @@ def api(path, tr_id, params, ctx, optional=False):
     raise RuntimeError(f"{path} 실패: {last}")
 
 
+def item_code(r):
+    """랭킹 응답의 종목코드 필드명이 API마다 다르다(stck_shrn_iscd / mksc_shrn_iscd / 기타)."""
+    for k in ("stck_shrn_iscd", "mksc_shrn_iscd", "stck_cd", "iscd"):
+        v = str(r.get(k) or "").strip()
+        if len(v) == 6:
+            return v
+    return None
+
+
 def ranking_fluct(market, ctx):
     p = {"fid_cond_mrkt_div_code": "J", "fid_cond_scr_div_code": "20170", "fid_input_iscd": market,
          "fid_rank_sort_cls_code": "0", "fid_input_cnt_1": "0", "fid_prc_cls_code": "0",
@@ -187,14 +196,21 @@ def main():
         cands = {}
         for mk in ("0001", "1001"):
             for r in ranking_fluct(mk, ctx):
-                if num(r.get("prdy_ctrt")) >= CHG_MIN:
-                    cands[r["stck_shrn_iscd"]] = {"name": r.get("hts_kor_isnm"), "market": "코스피" if mk == "0001" else "코스닥"}
+                code = item_code(r)
+                if code and num(r.get("prdy_ctrt")) >= CHG_MIN:
+                    cands[code] = {"name": r.get("hts_kor_isnm"), "market": "코스피" if mk == "0001" else "코스닥"}
         for r in ranking_turnover(ctx):  # 거래대금 상위 중 +10% 이상 (대형주 누락 방지)
-            if num(r.get("prdy_ctrt")) >= CHG_MIN:
-                cands.setdefault(r["stck_shrn_iscd"], {"name": r.get("hts_kor_isnm"), "market": None})
+            code = item_code(r)
+            if code and num(r.get("prdy_ctrt")) >= CHG_MIN:
+                cands.setdefault(code, {"name": r.get("hts_kor_isnm"), "market": None})
         rows_out = []
         for code, meta in cands.items():
-            o = price_info(code, ctx)
+            try:
+                o = price_info(code, ctx)
+            except Exception as e:  # 한 종목 실패가 전체를 막지 않게
+                print(f"[경고] {code} 시세 실패: {e}", file=sys.stderr)
+                result.setdefault("errors", []).append({"code": code, "error": str(e)[:200]})
+                continue
             if meta["market"] is None:
                 meta["market"] = "코스피" if "KOSPI" in str(o.get("rprs_mrkt_kor_name", "")).upper() else "코스닥"
             mchg = (kospi if meta["market"] == "코스피" else kosdaq)["chg"]
