@@ -97,6 +97,16 @@ def ranking_turnover(ctx):
     return (j or {}).get("output", [])
 
 
+def ranking_volume(ctx):
+    """거래량 순위(보조). 거래대금 순위·등락률 순위와 합쳐 누락을 줄인다. 실패하면 빈 목록."""
+    p = {"FID_COND_MRKT_DIV_CODE": "J", "FID_COND_SCR_DIV_CODE": "20171", "FID_INPUT_ISCD": "0000",
+         "FID_DIV_CLS_CODE": "0", "FID_BLNG_CLS_CODE": "0", "FID_TRGT_CLS_CODE": "111111111",
+         "FID_TRGT_EXLS_CLS_CODE": "0000000000", "FID_INPUT_PRICE_1": "", "FID_INPUT_PRICE_2": "",
+         "FID_VOL_CNT": "", "FID_INPUT_DATE_1": ""}
+    j = api("/uapi/domestic-stock/v1/quotations/volume-rank", "FHPST01710000", p, ctx, optional=True)
+    return (j or {}).get("output", [])
+
+
 def index_info(code, ctx):
     p = {"FID_COND_MRKT_DIV_CODE": "U", "FID_INPUT_ISCD": code}
     j = api("/uapi/domestic-stock/v1/quotations/inquire-index-price", "FHPUP02100000", p, ctx, optional=True)
@@ -252,6 +262,12 @@ def evaluate(o, rows, market_chg):
     prevvol = None
     if len(rows) >= 2 and num(rows[1].get("acml_vol")) > 0:
         prevvol = vol / num(rows[1]["acml_vol"]) * 100
+    prev_close = num(o.get("stck_sdpr"))
+    gap_pct = (openp / prev_close - 1) * 100 if prev_close and openp else None
+    low20 = min((num(r["stck_lwpr"]) for r in rows[:20] if num(r.get("stck_lwpr")) > 0), default=0)
+    rise_low20 = (close / low20 - 1) * 100 if low20 else None
+    mxpr = num(o.get("stck_mxpr"))
+    limit_up = bool(mxpr and close >= mxpr)
     why1 = []
     if chg < CHG_MIN: why1.append(f"등락률 {chg:+.2f}%")
     if body is None or body < BODY_MIN: why1.append(f"몸통 {0 if body is None else body:+.2f}%")
@@ -261,7 +277,10 @@ def evaluate(o, rows, market_chg):
     if chg < CHG_MIN or body is None or body < BODY_MIN or not near_high: why2.append("장대양봉 미충족")
     if vol < VOL_MIN: why2.append(f"거래량 {int(vol):,}주")
     if prevvol is None or prevvol < PREVVOL_MIN: why2.append(f"전일비 {0 if prevvol is None else prevvol:,.0f}%")
-    bottom = (vslow is not None and vslow <= NEAR_LOW_PCT) or (dd60 is not None and dd60 <= DD60_PCT)
+    near_low = vslow is not None and vslow <= NEAR_LOW_PCT
+    deep_dd = dd60 is not None and dd60 <= DD60_PCT
+    bottom = near_low or deep_dd          # 느슨형(기존 정의: 둘 중 하나)
+    bottom_strict = near_low and deep_dd  # 엄격형(참고: 둘 다)
     if not bottom: why2.append("바닥권 아님")
     return {
         "close": close, "chg": chg, "excess": round(chg - market_chg, 2) if market_chg is not None else None,
@@ -270,6 +289,10 @@ def evaluate(o, rows, market_chg):
         "volume": int(vol), "prevvol_pct": round(prevvol, 1) if prevvol is not None else None,
         "turnover_eok": round(turn_eok, 1), "mcap_eok": num(o.get("hts_avls")),
         "turn_over_mcap_pct": round(turn_eok / num(o.get("hts_avls")) * 100, 2) if num(o.get("hts_avls")) else None,
+        "gap_pct": round(gap_pct, 2) if gap_pct is not None else None,
+        "rise_from_low20_pct": round(rise_low20, 1) if rise_low20 is not None else None,
+        "bottom_loose": bottom, "bottom_strict": bottom_strict,
+        "limit_up": limit_up, "limit_up_close_at_high": bool(limit_up and close >= high),
         "low52": low52, "vslow_pct": round(vslow, 1) if vslow is not None else None,
         "high52": num(o.get("w52_hgpr")), "dd60_pct": round(dd60, 1) if dd60 is not None else None,
         "per": o.get("per"), "pbr": o.get("pbr"),
@@ -306,11 +329,19 @@ def main():
         print("[진행] 후보 발굴(등락률·거래대금 순위)", flush=True)
         cands = {}
         for mk in ("0001", "1001"):
-            for r in ranking_fluct(mk, ctx):
+            rf = ranking_fluct(mk, ctx)
+            if len(rf) >= 30 and num(rf[-1].get("prdy_ctrt")) >= CHG_MIN:
+                # 30번째 행도 +10% 이상이면 그 뒤에 +10% 종목이 더 있을 수 있다
+                result.setdefault("rank_truncated", []).append("코스피" if mk == "0001" else "코스닥")
+            for r in rf:
                 code = item_code(r)
                 if code and num(r.get("prdy_ctrt")) >= CHG_MIN:
                     cands[code] = {"name": r.get("hts_kor_isnm"), "market": "코스피" if mk == "0001" else "코스닥"}
         for r in ranking_turnover(ctx):  # 거래대금 상위 중 +10% 이상 (대형주 누락 방지)
+            code = item_code(r)
+            if code and num(r.get("prdy_ctrt")) >= CHG_MIN:
+                cands.setdefault(code, {"name": r.get("hts_kor_isnm"), "market": None})
+        for r in ranking_volume(ctx):  # 거래량 상위 중 +10% 이상 (보조)
             code = item_code(r)
             if code and num(r.get("prdy_ctrt")) >= CHG_MIN:
                 cands.setdefault(code, {"name": r.get("hts_kor_isnm"), "market": None})
@@ -345,7 +376,8 @@ def main():
             rows_out.append(ev)
         rows_out.sort(key=lambda r: r["turnover_eok"], reverse=True)
         result["candidates"] = rows_out
-        result["note"] = "랭킹 API는 상위 30건만 반환하므로 +10% 종목이 30개를 넘으면 일부가 빠질 수 있다."
+        result["note"] = ("랭킹 API는 상위 30건만 반환한다. rank_truncated 필드가 있으면 그 시장은 +10% 종목이 "
+                          "30개를 넘어 일부가 빠졌을 수 있다. 후보는 등락률·거래대금·거래량 순위의 합집합이다.")
     text = json.dumps(result, ensure_ascii=False, indent=1)
     for name in ("latest.json", f"{today.isoformat()}.json"):
         with open(os.path.join(out_dir, name), "w", encoding="utf-8") as f:
