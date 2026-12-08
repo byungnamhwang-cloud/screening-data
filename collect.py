@@ -69,6 +69,16 @@ def api(path, tr_id, params, ctx, optional=False):
     raise RuntimeError(f"{path} 실패: {last}")
 
 
+ETF_PREFIX = ("KODEX", "TIGER", "ACE ", "RISE", "SOL ", "PLUS", "HANARO", "KOSEF", "ARIRANG", "KBSTAR", "KIWOOM",
+              "TIMEFOLIO", "WON ", "1Q ", "마이티", "히어로즈", "TRUSTON", "BNK ", "파워 ", "FOCUS", "HK ", "iShares")
+
+
+def is_fund(name):
+    """ETF·ETN 등 펀드류는 개별 종목 스크리닝에서 제외한다."""
+    n = str(name or "").strip()
+    return n.startswith(ETF_PREFIX) or "ETN" in n or n.endswith("레버리지") or "인버스" in n
+
+
 def item_code(r):
     """랭킹 응답의 종목코드 필드명이 API마다 다르다(stck_shrn_iscd / mksc_shrn_iscd / 기타)."""
     for k in ("stck_shrn_iscd", "mksc_shrn_iscd", "stck_cd", "iscd"):
@@ -78,12 +88,12 @@ def item_code(r):
     return None
 
 
-def ranking_fluct(market, ctx):
+def ranking_fluct(market, ctx, lo="", hi=""):
     p = {"fid_cond_mrkt_div_code": "J", "fid_cond_scr_div_code": "20170", "fid_input_iscd": market,
          "fid_rank_sort_cls_code": "0", "fid_input_cnt_1": "0", "fid_prc_cls_code": "0",
          "fid_input_price_1": "", "fid_input_price_2": "", "fid_vol_cnt": "",
          "fid_trgt_cls_code": "0", "fid_trgt_exls_cls_code": "0", "fid_div_cls_code": "0",
-         "fid_rsfl_rate1": "", "fid_rsfl_rate2": ""}
+         "fid_rsfl_rate1": str(lo), "fid_rsfl_rate2": str(hi)}
     j = api("/uapi/domestic-stock/v1/ranking/fluctuation", "FHPST01700000", p, ctx, optional=True)
     return (j or {}).get("output", [])
 
@@ -304,6 +314,10 @@ def evaluate(o, rows, market_chg):
     }
 
 
+def mk_name_trunc(result, mk):
+    return mk in result.get("_trunc_mk", [])
+
+
 def main():
     key, secret = os.environ["KIS_APP_KEY"], os.environ["KIS_APP_SECRET"]
     now = dt.datetime.now(KST)
@@ -333,17 +347,25 @@ def main():
             if len(rf) >= 30 and num(rf[-1].get("prdy_ctrt")) >= CHG_MIN:
                 # 30번째 행도 +10% 이상이면 그 뒤에 +10% 종목이 더 있을 수 있다
                 result.setdefault("rank_truncated", []).append("코스피" if mk == "0001" else "코스닥")
+                result.setdefault("_trunc_mk", []).append(mk)
+            if mk_name_trunc(result, mk):
+                # 30건 한도에 닿으면 등락률 구간을 나눠 다시 조회한다(구간 조회가 안 먹으면 빈 목록이라 해가 없다)
+                for lo, hi in ((10, 15), (15, 20), (20, 25), (25, 31)):
+                    extra = ranking_fluct(mk, ctx, lo, hi)
+                    rf = rf + extra
+                    print(f"[진행] 구간 {lo}~{hi}% 순위 {len(extra)}건", flush=True)
+                result.setdefault("rank_bucketed", []).append("코스피" if mk == "0001" else "코스닥")
             for r in rf:
                 code = item_code(r)
-                if code and num(r.get("prdy_ctrt")) >= CHG_MIN:
+                if code and num(r.get("prdy_ctrt")) >= CHG_MIN and not is_fund(r.get("hts_kor_isnm")):
                     cands[code] = {"name": r.get("hts_kor_isnm"), "market": "코스피" if mk == "0001" else "코스닥"}
         for r in ranking_turnover(ctx):  # 거래대금 상위 중 +10% 이상 (대형주 누락 방지)
             code = item_code(r)
-            if code and num(r.get("prdy_ctrt")) >= CHG_MIN:
+            if code and num(r.get("prdy_ctrt")) >= CHG_MIN and not is_fund(r.get("hts_kor_isnm")):
                 cands.setdefault(code, {"name": r.get("hts_kor_isnm"), "market": None})
         for r in ranking_volume(ctx):  # 거래량 상위 중 +10% 이상 (보조)
             code = item_code(r)
-            if code and num(r.get("prdy_ctrt")) >= CHG_MIN:
+            if code and num(r.get("prdy_ctrt")) >= CHG_MIN and not is_fund(r.get("hts_kor_isnm")):
                 cands.setdefault(code, {"name": r.get("hts_kor_isnm"), "market": None})
         print(f"[진행] 후보 {len(cands)}건 상세 조회", flush=True)
         rows_out = []
@@ -378,6 +400,7 @@ def main():
         result["candidates"] = rows_out
         result["note"] = ("랭킹 API는 상위 30건만 반환한다. rank_truncated 필드가 있으면 그 시장은 +10% 종목이 "
                           "30개를 넘어 일부가 빠졌을 수 있다. 후보는 등락률·거래대금·거래량 순위의 합집합이다.")
+    result.pop("_trunc_mk", None)
     text = json.dumps(result, ensure_ascii=False, indent=1)
     for name in ("latest.json", f"{today.isoformat()}.json"):
         with open(os.path.join(out_dir, name), "w", encoding="utf-8") as f:
