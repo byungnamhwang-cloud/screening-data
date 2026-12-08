@@ -130,6 +130,112 @@ def investor_row(code, ctx):
             "inst": int(num(r.get("orgn_ntby_qty"))), "person": int(num(r.get("prsn_ntby_qty")))}
 
 
+# ---- 보유종목·모닝노트·타이밍 보드용 시세 묶음 (data/watch.json) ----
+# 종목코드는 기억에 의존한 값이다. 첫 실행 뒤 watch.json 의 name/sector 로 맞는지 확인할 것.
+WATCH = {
+    "holdings": [("005930", "삼성전자"), ("000660", "SK하이닉스"), ("001040", "CJ"), ("066570", "LG전자"),
+                 ("034020", "두산에너빌리티"), ("015760", "한국전력"), ("047810", "한국항공우주")],
+    "morning_kr": [("005930", "삼성전자"), ("000660", "SK하이닉스"), ("005380", "현대차"),
+                   ("373220", "LG에너지솔루션"), ("006400", "삼성SDI"), ("329180", "HD현대중공업"),
+                   ("042660", "한화오션"), ("010140", "삼성중공업"), ("012450", "한화에어로스페이스"),
+                   ("079550", "LIG디펜스앤에어로스페이스"), ("064350", "현대로템"), ("034020", "두산에너빌리티")],
+    "board_watch": [("277810", "레인보우로보틱스"), ("108490", "로보티즈"), ("058610", "에스피지"),
+                    ("437730", "삼현"), ("018260", "삼성SDS"), ("064400", "LG CNS"),
+                    ("012450", "한화에어로스페이스"), ("064350", "현대로템"), ("267260", "HD현대일렉트릭"),
+                    ("010120", "LS ELECTRIC"), ("298040", "효성중공업"), ("009540", "HD한국조선해양"),
+                    ("042660", "한화오션"), ("010140", "삼성중공업"), ("207940", "삼성바이오로직스"),
+                    ("068270", "셀트리온"), ("042700", "한미반도체"), ("058470", "리노공업"),
+                    ("373220", "LG에너지솔루션"), ("006400", "삼성SDI"), ("052690", "한전기술"),
+                    ("003230", "삼양식품"), ("090430", "아모레퍼시픽"), ("005380", "현대차"), ("000270", "기아")],
+}
+
+
+def investor_rows(code, ctx, n=5):
+    p = {"FID_COND_MRKT_DIV_CODE": "J", "FID_INPUT_ISCD": code}
+    j = api("/uapi/domestic-stock/v1/quotations/inquire-investor", "FHKST01010900", p, ctx, optional=True)
+    out = []
+    for r in ((j or {}).get("output") or [])[:n]:
+        out.append({"date": r.get("stck_bsop_date"), "foreign": int(num(r.get("frgn_ntby_qty"))),
+                    "inst": int(num(r.get("orgn_ntby_qty"))), "person": int(num(r.get("prsn_ntby_qty")))})
+    return out
+
+
+def streak(rows, key):
+    """최신 행부터 같은 부호가 연속된 일수. +N=순매수 연속, -N=순매도 연속."""
+    if not rows or rows[0][key] == 0:
+        return 0
+    sign = 1 if rows[0][key] > 0 else -1
+    n = 0
+    for r in rows:
+        v = r[key]
+        if v * sign > 0:
+            n += 1
+        else:
+            break
+    return sign * n
+
+
+def watch_one(code, name, today, ctx):
+    o = price_info(code, ctx)
+    rows = daily_rows(code, today, ctx)
+    close = num(o.get("stck_prpr"))
+    prev = num(o.get("stck_sdpr"))
+    if not prev and len(rows) >= 2:
+        prev = num(rows[1].get("stck_clpr"))
+    low52, high52 = num(o.get("w52_lwpr")), num(o.get("w52_hgpr"))
+    d = {"code": code, "name": name, "sector": o.get("bstp_kor_isnm"),
+         "close": close, "prev_close": prev, "chg": num(o.get("prdy_ctrt")),
+         "open": num(o.get("stck_oprc")), "high": num(o.get("stck_hgpr")), "low": num(o.get("stck_lwpr")),
+         "volume": int(num(o.get("acml_vol"))), "turnover_eok": round(num(o.get("acml_tr_pbmn")) / 1e8, 1),
+         "mcap_eok": num(o.get("hts_avls")), "per": o.get("per"), "pbr": o.get("pbr"),
+         "low52": low52, "low52_date": o.get("w52_lwpr_date"), "high52": high52, "high52_date": o.get("w52_hgpr_date"),
+         "vs_low52_pct": round((close / low52 - 1) * 100, 1) if low52 else None,
+         "new_low52": bool(low52 and close <= low52),
+         "flags": {"temp_stop": o.get("temp_stop_yn"), "warn_code": o.get("mrkt_warn_cls_code"),
+                   "caution": o.get("invt_caful_yn"), "short_over": o.get("short_over_yn"),
+                   "managed": o.get("mang_issu_cls_code")}}
+    if rows:
+        d["chart_date"] = rows[0].get("stck_bsop_date")
+        d["chart_close"] = num(rows[0].get("stck_clpr"))
+        d["price_mismatch"] = d["chart_close"] != close
+        if len(rows) >= 2:
+            d["chart_prev_close"] = num(rows[1].get("stck_clpr"))
+    inv = investor_rows(code, ctx)
+    d["investor"] = inv
+    d["foreign_streak"] = streak(inv, "foreign")
+    d["inst_streak"] = streak(inv, "inst")
+    return d
+
+
+def collect_watch(today, now, ctx, indices, t0, out_dir):
+    res = {"date": today.isoformat(), "generated_at": now.isoformat(timespec="seconds"),
+           "source": "KIS Open API (KRX 정규장)", "market_open": True, "indices": indices,
+           "after_close": now.hour * 60 + now.minute >= 15 * 60 + 40, "groups": {}}
+    cache = {}
+    for grp, items in WATCH.items():
+        out = []
+        for code, name in items:
+            if code not in cache:
+                if time.time() - t0 > 660:
+                    res["truncated"] = "제한시간 초과로 일부 종목 누락"
+                    break
+                print(f"[진행] watch {grp} {code} {name}", flush=True)
+                try:
+                    cache[code] = watch_one(code, name, today, ctx)
+                except Exception as e:
+                    print(f"[경고] watch {code} 실패: {e}", file=sys.stderr)
+                    res.setdefault("errors", []).append({"code": code, "error": str(e)[:200]})
+                    cache[code] = None
+            if cache.get(code):
+                out.append(cache[code])
+        res["groups"][grp] = out
+    text = json.dumps(res, ensure_ascii=False, indent=1)
+    for fn in ("watch.json", f"watch-{today.isoformat()}.json"):
+        with open(os.path.join(out_dir, fn), "w", encoding="utf-8") as f:
+            f.write(text)
+    print(f"완료: watch {sum(len(v) for v in res['groups'].values())}행, 오류 {len(res.get('errors', []))}건")
+
+
 def evaluate(o, rows, market_chg):
     """순수 계산 함수: 가격 응답(o)과 일봉(rows, 최신순)으로 조건 1·2 판정."""
     close, openp, high = num(o.get("stck_prpr")), num(o.get("stck_oprc")), num(o.get("stck_hgpr"))
@@ -245,6 +351,11 @@ def main():
         with open(os.path.join(out_dir, name), "w", encoding="utf-8") as f:
             f.write(text)
     print(f"완료: 후보 {len(result.get('candidates', []))}건, 장 {'열림' if result['market_open'] else '휴장'}")
+    if result["market_open"]:  # 보조 묶음: 본 결과 저장 후 수집, 실패해도 본 결과에 영향 없음
+        try:
+            collect_watch(today, now, ctx, result["indices"], t0, out_dir)
+        except Exception as e:
+            print(f"[경고] watch 묶음 실패: {e}", file=sys.stderr)
 
 
 if __name__ == "__main__":
