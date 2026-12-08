@@ -3,7 +3,7 @@
 
 환경변수: KIS_APP_KEY, KIS_APP_SECRET (GitHub Secrets 로 주입. 절대 출력·커밋하지 않는다)
 주의: 이 스크립트는 KIS 공식 문서의 엔드포인트·필드명을 기억에 의존해 작성했다.
-      첫 실행 전 KIS Developers 'API 문서'와 대조하고 모의투자 키로 먼저 시험할 것.
+      실전 도메인(openapi.koreainvestment.com:9443)을 쓰므로 실전 App Key 가 필요하다.
 """
 import datetime as dt
 import json
@@ -38,7 +38,7 @@ def num(x, default=0.0):
 
 def get_token(key, secret):
     r = SESSION.post(f"{BASE}/oauth2/tokenP", json={
-        "grant_type": "client_credentials", "appkey": key, "appsecret": secret}, timeout=20)
+        "grant_type": "client_credentials", "appkey": key, "appsecret": secret}, timeout=10)
     r.raise_for_status()
     return r.json()["access_token"]
 
@@ -50,7 +50,7 @@ def api(path, tr_id, params, ctx, optional=False):
     for _ in range(3):
         time.sleep(SLEEP)
         try:
-            r = SESSION.get(BASE + path, headers=headers, params=params, timeout=20)
+            r = SESSION.get(BASE + path, headers=headers, params=params, timeout=10)
             j = r.json()
         except Exception as e:  # 네트워크·JSON 오류
             last = str(e)
@@ -179,10 +179,14 @@ def main():
     key, secret = os.environ["KIS_APP_KEY"], os.environ["KIS_APP_SECRET"]
     now = dt.datetime.now(KST)
     today = now.date()
+    t0 = time.time()
+    DEADLINE = 480  # 전체 8분 넘으면 지금까지 모은 것만 저장
+    print("[진행] 토큰 발급", flush=True)
     ctx = {"key": key, "secret": secret, "token": get_token(key, secret)}
     out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
     os.makedirs(out_dir, exist_ok=True)
 
+    print("[진행] 지수 조회", flush=True)
     kospi, kosdaq = index_info("0001", ctx), index_info("1001", ctx)
     # 휴장 판별: 삼성전자 일봉의 최신 일자가 오늘이 아니면 휴장
     probe = daily_rows("005930", today, ctx)
@@ -193,6 +197,7 @@ def main():
     else:
         result["market_open"] = True
         result["after_close"] = now.hour * 60 + now.minute >= 15 * 60 + 40  # 15:40 이후면 종가 확정
+        print("[진행] 후보 발굴(등락률·거래대금 순위)", flush=True)
         cands = {}
         for mk in ("0001", "1001"):
             for r in ranking_fluct(mk, ctx):
@@ -203,8 +208,14 @@ def main():
             code = item_code(r)
             if code and num(r.get("prdy_ctrt")) >= CHG_MIN:
                 cands.setdefault(code, {"name": r.get("hts_kor_isnm"), "market": None})
+        print(f"[진행] 후보 {len(cands)}건 상세 조회", flush=True)
         rows_out = []
-        for code, meta in cands.items():
+        for i, (code, meta) in enumerate(cands.items(), 1):
+            if time.time() - t0 > DEADLINE:
+                result["truncated"] = f"제한시간 초과로 {i-1}/{len(cands)}건까지만 조회"
+                print("[경고] " + result["truncated"], file=sys.stderr, flush=True)
+                break
+            print(f"[진행] {i}/{len(cands)} {code} {meta['name']}", flush=True)
             try:
                 o = price_info(code, ctx)
             except Exception as e:  # 한 종목 실패가 전체를 막지 않게
@@ -214,7 +225,15 @@ def main():
             if meta["market"] is None:
                 meta["market"] = "코스피" if "KOSPI" in str(o.get("rprs_mrkt_kor_name", "")).upper() else "코스닥"
             mchg = (kospi if meta["market"] == "코스피" else kosdaq)["chg"]
-            ev = evaluate(o, daily_rows(code, today, ctx), mchg)
+            rows_d = daily_rows(code, today, ctx)
+            ev = evaluate(o, rows_d, mchg)
+            # 마감 후 조회값(현재가 API)과 일봉 API 값을 나란히 저장: NXT·시간외 영향 점검용
+            t0row = rows_d[0] if rows_d and rows_d[0].get("stck_bsop_date") == today.strftime("%Y%m%d") else None
+            if t0row:
+                ev["chart_close"] = num(t0row.get("stck_clpr"))
+                ev["chart_turnover_eok"] = round(num(t0row.get("acml_tr_pbmn")) / 1e8, 1)
+                ev["chart_volume"] = int(num(t0row.get("acml_vol")))
+                ev["price_mismatch"] = ev["chart_close"] != ev["close"]
             ev.update({"code": code, "name": meta["name"], "market": meta["market"],
                        "sector": o.get("bstp_kor_isnm"), "investor": investor_row(code, ctx)})
             rows_out.append(ev)
