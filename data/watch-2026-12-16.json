@@ -1,0 +1,2973 @@
+{
+ "date": "2026-12-16",
+ "generated_at": "2026-12-16T12:58:08+09:00",
+ "source": "KIS Open API (KRX 정규장)",
+ "market_open": true,
+ "indices": {
+  "KOSPI": {
+   "close": 5054.43,
+   "chg": 0.89
+  },
+  "KOSDAQ": {
+   "close": 736.01,
+   "chg": -0.61
+  }
+ },
+ "after_close": false,
+ "groups": {
+  "holdings": [
+   {
+    "code": "005930",
+    "name": "삼성전자",
+    "sector": "전기·전자",
+    "close": 174100.0,
+    "prev_close": 171700.0,
+    "chg": 1.4,
+    "open": 167500.0,
+    "high": 174500.0,
+    "low": 166700.0,
+    "volume": 10036898,
+    "turnover_eok": 17039.8,
+    "mcap_eok": 10178371.0,
+    "per": "26.52",
+    "pbr": "2.72",
+    "low52": 102700.0,
+    "low52_date": "20251216",
+    "high52": 374500.0,
+    "high52_date": "20260619",
+    "vs_low52_pct": 69.5,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 174100.0,
+    "price_mismatch": false,
+    "chart_prev_close": 171700.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -4501618,
+      "inst": 914730,
+      "person": 3808240
+     },
+     {
+      "date": "20261214",
+      "foreign": -5389092,
+      "inst": 2002468,
+      "person": 3321284
+     },
+     {
+      "date": "20261211",
+      "foreign": -5066851,
+      "inst": -1142104,
+      "person": 5994203
+     },
+     {
+      "date": "20261210",
+      "foreign": 256881,
+      "inst": 31607,
+      "person": -281279
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "000660",
+    "name": "SK하이닉스",
+    "sector": "전기·전자",
+    "close": 1185500.0,
+    "prev_close": 1155000.0,
+    "chg": 2.64,
+    "open": 1110000.0,
+    "high": 1190000.0,
+    "low": 1101000.0,
+    "volume": 2026497,
+    "turnover_eok": 23187.3,
+    "mcap_eok": 8379103.0,
+    "per": "20.11",
+    "pbr": "6.90",
+    "low52": 525000.0,
+    "low52_date": "20251217",
+    "high52": 2987000.0,
+    "high52_date": "20260625",
+    "vs_low52_pct": 125.8,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 1185000.0,
+    "price_mismatch": true,
+    "chart_prev_close": 1155000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -738994,
+      "inst": -186972,
+      "person": 219491
+     },
+     {
+      "date": "20261214",
+      "foreign": 89985,
+      "inst": -279232,
+      "person": -545529
+     },
+     {
+      "date": "20261211",
+      "foreign": -803531,
+      "inst": -201753,
+      "person": 331009
+     },
+     {
+      "date": "20261210",
+      "foreign": -410549,
+      "inst": 84115,
+      "person": -349415
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "001040",
+    "name": "CJ",
+    "sector": "금융",
+    "close": 122800.0,
+    "prev_close": 125700.0,
+    "chg": -2.31,
+    "open": 124400.0,
+    "high": 125500.0,
+    "low": 120600.0,
+    "volume": 46725,
+    "turnover_eok": 57.0,
+    "mcap_eok": 35829.0,
+    "per": "30.55",
+    "pbr": "0.79",
+    "low52": 100900.0,
+    "low52_date": "20261117",
+    "high52": 235000.0,
+    "high52_date": "20260213",
+    "vs_low52_pct": 21.7,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 122800.0,
+    "price_mismatch": false,
+    "chart_prev_close": 125700.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -10715,
+      "inst": -17886,
+      "person": 28488
+     },
+     {
+      "date": "20261214",
+      "foreign": -29554,
+      "inst": 21450,
+      "person": 5890
+     },
+     {
+      "date": "20261211",
+      "foreign": -4946,
+      "inst": 6021,
+      "person": -1097
+     },
+     {
+      "date": "20261210",
+      "foreign": -26663,
+      "inst": 26625,
+      "person": -16
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "066570",
+    "name": "LG전자",
+    "sector": "전기·전자",
+    "close": 150300.0,
+    "prev_close": 151400.0,
+    "chg": -0.73,
+    "open": 148900.0,
+    "high": 150400.0,
+    "low": 145400.0,
+    "volume": 250540,
+    "turnover_eok": 370.8,
+    "mcap_eok": 244816.0,
+    "per": "28.25",
+    "pbr": "1.13",
+    "low52": 86600.0,
+    "low52_date": "20260112",
+    "high52": 438000.0,
+    "high52_date": "20260602",
+    "vs_low52_pct": 73.6,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 150300.0,
+    "price_mismatch": false,
+    "chart_prev_close": 151400.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -144918,
+      "inst": 94955,
+      "person": 51409
+     },
+     {
+      "date": "20261214",
+      "foreign": -21253,
+      "inst": 83094,
+      "person": -61023
+     },
+     {
+      "date": "20261211",
+      "foreign": -77967,
+      "inst": -65944,
+      "person": 142533
+     },
+     {
+      "date": "20261210",
+      "foreign": 577958,
+      "inst": -561400,
+      "person": -19043
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "034020",
+    "name": "두산에너빌리티",
+    "sector": "기계·장비",
+    "close": 48200.0,
+    "prev_close": 47800.0,
+    "chg": 0.84,
+    "open": 46350.0,
+    "high": 48250.0,
+    "low": 45850.0,
+    "volume": 1017174,
+    "turnover_eok": 477.0,
+    "mcap_eok": 308750.0,
+    "per": "365.15",
+    "pbr": "3.97",
+    "low52": 38400.0,
+    "low52_date": "20261123",
+    "high52": 139200.0,
+    "high52_date": "20260507",
+    "vs_low52_pct": 25.5,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 48250.0,
+    "price_mismatch": true,
+    "chart_prev_close": 47800.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -443587,
+      "inst": 215182,
+      "person": 301635
+     },
+     {
+      "date": "20261214",
+      "foreign": -4772,
+      "inst": 10003,
+      "person": 5991
+     },
+     {
+      "date": "20261211",
+      "foreign": -70163,
+      "inst": -198549,
+      "person": 262593
+     },
+     {
+      "date": "20261210",
+      "foreign": -164704,
+      "inst": -291641,
+      "person": 450064
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "015760",
+    "name": "한국전력",
+    "sector": "전기·가스",
+    "close": 27350.0,
+    "prev_close": 27800.0,
+    "chg": -1.62,
+    "open": 27450.0,
+    "high": 28200.0,
+    "low": 27100.0,
+    "volume": 1119574,
+    "turnover_eok": 309.7,
+    "mcap_eok": 175577.0,
+    "per": "2.05",
+    "pbr": "0.36",
+    "low52": 24200.0,
+    "low52_date": "20261123",
+    "high52": 69500.0,
+    "high52_date": "20260121",
+    "vs_low52_pct": 13.0,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 27300.0,
+    "price_mismatch": true,
+    "chart_prev_close": 27800.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -448992,
+      "inst": 416957,
+      "person": 25915
+     },
+     {
+      "date": "20261214",
+      "foreign": -193473,
+      "inst": 781743,
+      "person": -584257
+     },
+     {
+      "date": "20261211",
+      "foreign": -332880,
+      "inst": 380258,
+      "person": -48800
+     },
+     {
+      "date": "20261210",
+      "foreign": 730428,
+      "inst": -607145,
+      "person": -125016
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "047810",
+    "name": "한국항공우주",
+    "sector": "운송장비·부품",
+    "close": 97400.0,
+    "prev_close": 99600.0,
+    "chg": -2.21,
+    "open": 98500.0,
+    "high": 98500.0,
+    "low": 95100.0,
+    "volume": 113407,
+    "turnover_eok": 109.3,
+    "mcap_eok": 94941.0,
+    "per": "51.07",
+    "pbr": "5.19",
+    "low52": 93100.0,
+    "low52_date": "20261123",
+    "high52": 215500.0,
+    "high52_date": "20260303",
+    "vs_low52_pct": 4.6,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 97400.0,
+    "price_mismatch": false,
+    "chart_prev_close": 99600.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -56852,
+      "inst": 24826,
+      "person": 31731
+     },
+     {
+      "date": "20261214",
+      "foreign": -13746,
+      "inst": 1359,
+      "person": 13215
+     },
+     {
+      "date": "20261211",
+      "foreign": 79409,
+      "inst": -105429,
+      "person": 26212
+     },
+     {
+      "date": "20261210",
+      "foreign": 50379,
+      "inst": -69841,
+      "person": 19474
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   }
+  ],
+  "morning_kr": [
+   {
+    "code": "005930",
+    "name": "삼성전자",
+    "sector": "전기·전자",
+    "close": 174100.0,
+    "prev_close": 171700.0,
+    "chg": 1.4,
+    "open": 167500.0,
+    "high": 174500.0,
+    "low": 166700.0,
+    "volume": 10036898,
+    "turnover_eok": 17039.8,
+    "mcap_eok": 10178371.0,
+    "per": "26.52",
+    "pbr": "2.72",
+    "low52": 102700.0,
+    "low52_date": "20251216",
+    "high52": 374500.0,
+    "high52_date": "20260619",
+    "vs_low52_pct": 69.5,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 174100.0,
+    "price_mismatch": false,
+    "chart_prev_close": 171700.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -4501618,
+      "inst": 914730,
+      "person": 3808240
+     },
+     {
+      "date": "20261214",
+      "foreign": -5389092,
+      "inst": 2002468,
+      "person": 3321284
+     },
+     {
+      "date": "20261211",
+      "foreign": -5066851,
+      "inst": -1142104,
+      "person": 5994203
+     },
+     {
+      "date": "20261210",
+      "foreign": 256881,
+      "inst": 31607,
+      "person": -281279
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "000660",
+    "name": "SK하이닉스",
+    "sector": "전기·전자",
+    "close": 1185500.0,
+    "prev_close": 1155000.0,
+    "chg": 2.64,
+    "open": 1110000.0,
+    "high": 1190000.0,
+    "low": 1101000.0,
+    "volume": 2026497,
+    "turnover_eok": 23187.3,
+    "mcap_eok": 8379103.0,
+    "per": "20.11",
+    "pbr": "6.90",
+    "low52": 525000.0,
+    "low52_date": "20251217",
+    "high52": 2987000.0,
+    "high52_date": "20260625",
+    "vs_low52_pct": 125.8,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 1185000.0,
+    "price_mismatch": true,
+    "chart_prev_close": 1155000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -738994,
+      "inst": -186972,
+      "person": 219491
+     },
+     {
+      "date": "20261214",
+      "foreign": 89985,
+      "inst": -279232,
+      "person": -545529
+     },
+     {
+      "date": "20261211",
+      "foreign": -803531,
+      "inst": -201753,
+      "person": 331009
+     },
+     {
+      "date": "20261210",
+      "foreign": -410549,
+      "inst": 84115,
+      "person": -349415
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "005380",
+    "name": "현대차",
+    "sector": "운송장비·부품",
+    "close": 265000.0,
+    "prev_close": 269000.0,
+    "chg": -1.49,
+    "open": 263500.0,
+    "high": 265500.0,
+    "low": 259000.0,
+    "volume": 203426,
+    "turnover_eok": 533.0,
+    "mcap_eok": 539186.0,
+    "per": "7.50",
+    "pbr": "0.60",
+    "low52": 240500.0,
+    "low52_date": "20261123",
+    "high52": 783000.0,
+    "high52_date": "20260601",
+    "vs_low52_pct": 10.2,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 265000.0,
+    "price_mismatch": false,
+    "chart_prev_close": 269000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -49155,
+      "inst": 37504,
+      "person": 11112
+     },
+     {
+      "date": "20261214",
+      "foreign": -80150,
+      "inst": 42567,
+      "person": 42525
+     },
+     {
+      "date": "20261211",
+      "foreign": -208035,
+      "inst": 224975,
+      "person": -15263
+     },
+     {
+      "date": "20261210",
+      "foreign": -1165,
+      "inst": -66448,
+      "person": 68652
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "373220",
+    "name": "LG에너지솔루션",
+    "sector": "전기·전자",
+    "close": 360000.0,
+    "prev_close": 348500.0,
+    "chg": 3.3,
+    "open": 343000.0,
+    "high": 362500.0,
+    "low": 339500.0,
+    "volume": 171285,
+    "turnover_eok": 607.3,
+    "mcap_eok": 842400.0,
+    "per": "-78.52",
+    "pbr": "4.17",
+    "low52": 286000.0,
+    "low52_date": "20261123",
+    "high52": 497500.0,
+    "high52_date": "20260602",
+    "vs_low52_pct": 25.9,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 360000.0,
+    "price_mismatch": false,
+    "chart_prev_close": 348500.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -17723,
+      "inst": 31280,
+      "person": -13498
+     },
+     {
+      "date": "20261214",
+      "foreign": -41502,
+      "inst": 79610,
+      "person": -37903
+     },
+     {
+      "date": "20261211",
+      "foreign": 37418,
+      "inst": -40000,
+      "person": 2937
+     },
+     {
+      "date": "20261210",
+      "foreign": 18152,
+      "inst": 17634,
+      "person": -35732
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "006400",
+    "name": "삼성SDI",
+    "sector": "전기·전자",
+    "close": 485000.0,
+    "prev_close": 477000.0,
+    "chg": 1.68,
+    "open": 465500.0,
+    "high": 488000.0,
+    "low": 458000.0,
+    "volume": 288005,
+    "turnover_eok": 1374.0,
+    "mcap_eok": 390840.0,
+    "per": "-58.26",
+    "pbr": "1.78",
+    "low52": 259000.0,
+    "low52_date": "20260102",
+    "high52": 723000.0,
+    "high52_date": "20260430",
+    "vs_low52_pct": 87.3,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 485000.0,
+    "price_mismatch": false,
+    "chart_prev_close": 477000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -143508,
+      "inst": 5040,
+      "person": 136007
+     },
+     {
+      "date": "20261214",
+      "foreign": 80357,
+      "inst": 71661,
+      "person": -152423
+     },
+     {
+      "date": "20261211",
+      "foreign": -1547,
+      "inst": -52097,
+      "person": 54635
+     },
+     {
+      "date": "20261210",
+      "foreign": 355472,
+      "inst": -328779,
+      "person": -25999
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "329180",
+    "name": "HD현대중공업",
+    "sector": "운송장비·부품",
+    "close": 266500.0,
+    "prev_close": 266000.0,
+    "chg": 0.19,
+    "open": 260500.0,
+    "high": 267000.0,
+    "low": 255500.0,
+    "volume": 79447,
+    "turnover_eok": 207.3,
+    "mcap_eok": 279722.0,
+    "per": "16.97",
+    "pbr": "2.99",
+    "low52": 235500.0,
+    "low52_date": "20261123",
+    "high52": 765000.0,
+    "high52_date": "20260527",
+    "vs_low52_pct": 13.2,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 266500.0,
+    "price_mismatch": false,
+    "chart_prev_close": 266000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -21938,
+      "inst": 17244,
+      "person": 5334
+     },
+     {
+      "date": "20261214",
+      "foreign": -16410,
+      "inst": 24588,
+      "person": -9038
+     },
+     {
+      "date": "20261211",
+      "foreign": -19842,
+      "inst": 6218,
+      "person": 13877
+     },
+     {
+      "date": "20261210",
+      "foreign": 24694,
+      "inst": -28825,
+      "person": 4187
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "042660",
+    "name": "한화오션",
+    "sector": "운송장비·부품",
+    "close": 51600.0,
+    "prev_close": 51000.0,
+    "chg": 1.18,
+    "open": 50100.0,
+    "high": 51700.0,
+    "low": 48850.0,
+    "volume": 339205,
+    "turnover_eok": 171.3,
+    "mcap_eok": 158109.0,
+    "per": "12.69",
+    "pbr": "2.56",
+    "low52": 39500.0,
+    "low52_date": "20261123",
+    "high52": 154800.0,
+    "high52_date": "20260303",
+    "vs_low52_pct": 30.6,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 51600.0,
+    "price_mismatch": false,
+    "chart_prev_close": 51000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -136355,
+      "inst": 90015,
+      "person": 44739
+     },
+     {
+      "date": "20261214",
+      "foreign": -8614,
+      "inst": 33165,
+      "person": -22446
+     },
+     {
+      "date": "20261211",
+      "foreign": -398221,
+      "inst": 295646,
+      "person": 103003
+     },
+     {
+      "date": "20261210",
+      "foreign": -945058,
+      "inst": 881134,
+      "person": 65387
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "010140",
+    "name": "삼성중공업",
+    "sector": "운송장비·부품",
+    "close": 15250.0,
+    "prev_close": 15540.0,
+    "chg": -1.87,
+    "open": 15210.0,
+    "high": 15260.0,
+    "low": 14870.0,
+    "volume": 1553909,
+    "turnover_eok": 233.6,
+    "mcap_eok": 134200.0,
+    "per": "24.60",
+    "pbr": "3.14",
+    "low52": 13530.0,
+    "low52_date": "20261125",
+    "high52": 35350.0,
+    "high52_date": "20260423",
+    "vs_low52_pct": 12.7,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 15250.0,
+    "price_mismatch": false,
+    "chart_prev_close": 15540.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -280140,
+      "inst": 213673,
+      "person": 56620
+     },
+     {
+      "date": "20261214",
+      "foreign": -100127,
+      "inst": -187307,
+      "person": 291410
+     },
+     {
+      "date": "20261211",
+      "foreign": -117148,
+      "inst": 190225,
+      "person": -67677
+     },
+     {
+      "date": "20261210",
+      "foreign": 1035169,
+      "inst": -1044342,
+      "person": 14341
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "012450",
+    "name": "한화에어로스페이스",
+    "sector": "운송장비·부품",
+    "close": 656000.0,
+    "prev_close": 675000.0,
+    "chg": -2.81,
+    "open": 667000.0,
+    "high": 670000.0,
+    "low": 635000.0,
+    "volume": 67267,
+    "turnover_eok": 438.5,
+    "mcap_eok": 338256.0,
+    "per": "22.96",
+    "pbr": "3.48",
+    "low52": 567000.0,
+    "low52_date": "20261123",
+    "high52": 1655000.0,
+    "high52_date": "20260304",
+    "vs_low52_pct": 15.7,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 656000.0,
+    "price_mismatch": false,
+    "chart_prev_close": 675000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -15382,
+      "inst": 4635,
+      "person": 10650
+     },
+     {
+      "date": "20261214",
+      "foreign": -2582,
+      "inst": 902,
+      "person": 1488
+     },
+     {
+      "date": "20261211",
+      "foreign": 42869,
+      "inst": -46412,
+      "person": 2968
+     },
+     {
+      "date": "20261210",
+      "foreign": 34465,
+      "inst": -33939,
+      "person": -764
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "079550",
+    "name": "LIG디펜스앤에어로스페이스",
+    "sector": "금속",
+    "close": 399500.0,
+    "prev_close": 411500.0,
+    "chg": -2.92,
+    "open": 404000.0,
+    "high": 404000.0,
+    "low": 383500.0,
+    "volume": 40028,
+    "turnover_eok": 156.7,
+    "mcap_eok": 87890.0,
+    "per": "34.69",
+    "pbr": "6.10",
+    "low52": 280000.0,
+    "low52_date": "20261109",
+    "high52": 1118000.0,
+    "high52_date": "20260422",
+    "vs_low52_pct": 42.7,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 399500.0,
+    "price_mismatch": false,
+    "chart_prev_close": 411500.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -5293,
+      "inst": 11323,
+      "person": -6006
+     },
+     {
+      "date": "20261214",
+      "foreign": -1682,
+      "inst": 11097,
+      "person": -9412
+     },
+     {
+      "date": "20261211",
+      "foreign": -4183,
+      "inst": 12156,
+      "person": -7979
+     },
+     {
+      "date": "20261210",
+      "foreign": -2909,
+      "inst": -146301,
+      "person": 149157
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "064350",
+    "name": "현대로템",
+    "sector": "운송장비·부품",
+    "close": 67900.0,
+    "prev_close": 69000.0,
+    "chg": -1.59,
+    "open": 68000.0,
+    "high": 68000.0,
+    "low": 65200.0,
+    "volume": 145447,
+    "turnover_eok": 96.8,
+    "mcap_eok": 74108.0,
+    "per": "9.62",
+    "pbr": "2.41",
+    "low52": 56700.0,
+    "low52_date": "20261123",
+    "high52": 282000.0,
+    "high52_date": "20260430",
+    "vs_low52_pct": 19.8,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 67900.0,
+    "price_mismatch": false,
+    "chart_prev_close": 69000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -89285,
+      "inst": 26876,
+      "person": 61420
+     },
+     {
+      "date": "20261214",
+      "foreign": 28391,
+      "inst": 30373,
+      "person": -56945
+     },
+     {
+      "date": "20261211",
+      "foreign": -182218,
+      "inst": 182818,
+      "person": -923
+     },
+     {
+      "date": "20261210",
+      "foreign": -2793,
+      "inst": -61835,
+      "person": 65084
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "034020",
+    "name": "두산에너빌리티",
+    "sector": "기계·장비",
+    "close": 48200.0,
+    "prev_close": 47800.0,
+    "chg": 0.84,
+    "open": 46350.0,
+    "high": 48250.0,
+    "low": 45850.0,
+    "volume": 1017174,
+    "turnover_eok": 477.0,
+    "mcap_eok": 308750.0,
+    "per": "365.15",
+    "pbr": "3.97",
+    "low52": 38400.0,
+    "low52_date": "20261123",
+    "high52": 139200.0,
+    "high52_date": "20260507",
+    "vs_low52_pct": 25.5,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 48250.0,
+    "price_mismatch": true,
+    "chart_prev_close": 47800.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -443587,
+      "inst": 215182,
+      "person": 301635
+     },
+     {
+      "date": "20261214",
+      "foreign": -4772,
+      "inst": 10003,
+      "person": 5991
+     },
+     {
+      "date": "20261211",
+      "foreign": -70163,
+      "inst": -198549,
+      "person": 262593
+     },
+     {
+      "date": "20261210",
+      "foreign": -164704,
+      "inst": -291641,
+      "person": 450064
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   }
+  ],
+  "board_watch": [
+   {
+    "code": "277810",
+    "name": "레인보우로보틱스",
+    "sector": "기계·장비",
+    "close": 562000.0,
+    "prev_close": 609000.0,
+    "chg": -7.72,
+    "open": 605000.0,
+    "high": 618000.0,
+    "low": 550000.0,
+    "volume": 302469,
+    "turnover_eok": 1735.1,
+    "mcap_eok": 109027.0,
+    "per": "7698.63",
+    "pbr": "81.46",
+    "low52": 300500.0,
+    "low52_date": "20261106",
+    "high52": 979000.0,
+    "high52_date": "20260512",
+    "vs_low52_pct": 87.0,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 562000.0,
+    "price_mismatch": false,
+    "chart_prev_close": 609000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": 71879,
+      "inst": 21872,
+      "person": -92398
+     },
+     {
+      "date": "20261214",
+      "foreign": 13537,
+      "inst": -8153,
+      "person": -4354
+     },
+     {
+      "date": "20261211",
+      "foreign": 253,
+      "inst": 24013,
+      "person": -21824
+     },
+     {
+      "date": "20261210",
+      "foreign": 27520,
+      "inst": -61,
+      "person": -25181
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "108490",
+    "name": "로보티즈",
+    "sector": "기계·장비",
+    "close": 272500.0,
+    "prev_close": 289000.0,
+    "chg": -5.71,
+    "open": 286500.0,
+    "high": 287000.0,
+    "low": 266000.0,
+    "volume": 211500,
+    "turnover_eok": 580.3,
+    "mcap_eok": 39979.0,
+    "per": "722.81",
+    "pbr": "12.55",
+    "low52": 155000.0,
+    "low52_date": "20260729",
+    "high52": 464000.0,
+    "high52_date": "20260602",
+    "vs_low52_pct": 75.8,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 272500.0,
+    "price_mismatch": false,
+    "chart_prev_close": 289000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -13046,
+      "inst": -18745,
+      "person": 31686
+     },
+     {
+      "date": "20261214",
+      "foreign": -95861,
+      "inst": -26442,
+      "person": 118245
+     },
+     {
+      "date": "20261211",
+      "foreign": 7882,
+      "inst": 115096,
+      "person": -119455
+     },
+     {
+      "date": "20261210",
+      "foreign": -4697,
+      "inst": -62490,
+      "person": 63298
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "058610",
+    "name": "에스피지",
+    "sector": "전기·전자",
+    "close": 110000.0,
+    "prev_close": 116100.0,
+    "chg": -5.25,
+    "open": 114300.0,
+    "high": 115400.0,
+    "low": 106300.0,
+    "volume": 401276,
+    "turnover_eok": 444.6,
+    "mcap_eok": 24395.0,
+    "per": "266.99",
+    "pbr": "9.46",
+    "low52": 61000.0,
+    "low52_date": "20260721",
+    "high52": 165700.0,
+    "high52_date": "20260129",
+    "vs_low52_pct": 80.3,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 110000.0,
+    "price_mismatch": false,
+    "chart_prev_close": 116100.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": 49600,
+      "inst": 28198,
+      "person": -74251
+     },
+     {
+      "date": "20261214",
+      "foreign": -73400,
+      "inst": 16763,
+      "person": 58325
+     },
+     {
+      "date": "20261211",
+      "foreign": -75022,
+      "inst": 25799,
+      "person": 40270
+     },
+     {
+      "date": "20261210",
+      "foreign": 43881,
+      "inst": -10355,
+      "person": -36627
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "437730",
+    "name": "삼현",
+    "sector": "운송장비·부품",
+    "close": 81300.0,
+    "prev_close": 85900.0,
+    "chg": -5.36,
+    "open": 87900.0,
+    "high": 91500.0,
+    "low": 79400.0,
+    "volume": 1346045,
+    "turnover_eok": 1146.5,
+    "mcap_eok": 26408.0,
+    "per": "247.87",
+    "pbr": "19.51",
+    "low52": 25900.0,
+    "low52_date": "20260721",
+    "high52": 91500.0,
+    "high52_date": "20261216",
+    "vs_low52_pct": 213.9,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 81300.0,
+    "price_mismatch": false,
+    "chart_prev_close": 85900.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -62173,
+      "inst": 65425,
+      "person": -10576
+     },
+     {
+      "date": "20261214",
+      "foreign": -134710,
+      "inst": -2442,
+      "person": 136025
+     },
+     {
+      "date": "20261211",
+      "foreign": -109820,
+      "inst": 93154,
+      "person": 23625
+     },
+     {
+      "date": "20261210",
+      "foreign": 12672,
+      "inst": 110710,
+      "person": -120756
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "018260",
+    "name": "삼성SDS",
+    "sector": "IT 서비스",
+    "close": 275500.0,
+    "prev_close": 286500.0,
+    "chg": -3.84,
+    "open": 281000.0,
+    "high": 281000.0,
+    "low": 267000.0,
+    "volume": 357026,
+    "turnover_eok": 980.3,
+    "mcap_eok": 213176.0,
+    "per": "28.07",
+    "pbr": "2.15",
+    "low52": 146100.0,
+    "low52_date": "20260413",
+    "high52": 388500.0,
+    "high52_date": "20260601",
+    "vs_low52_pct": 88.6,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 275500.0,
+    "price_mismatch": false,
+    "chart_prev_close": 286500.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -96810,
+      "inst": 127267,
+      "person": -28845
+     },
+     {
+      "date": "20261214",
+      "foreign": -15937,
+      "inst": -11621,
+      "person": 18416
+     },
+     {
+      "date": "20261211",
+      "foreign": -35991,
+      "inst": 4304,
+      "person": 28501
+     },
+     {
+      "date": "20261210",
+      "foreign": -47657,
+      "inst": 137649,
+      "person": -96061
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "064400",
+    "name": "LG CNS",
+    "sector": "IT 서비스",
+    "close": 92400.0,
+    "prev_close": 93900.0,
+    "chg": -1.6,
+    "open": 92300.0,
+    "high": 93500.0,
+    "low": 89100.0,
+    "volume": 719458,
+    "turnover_eok": 659.9,
+    "mcap_eok": 89523.0,
+    "per": "20.32",
+    "pbr": "3.05",
+    "low52": 55400.0,
+    "low52_date": "20260331",
+    "high52": 153300.0,
+    "high52_date": "20260602",
+    "vs_low52_pct": 66.8,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 92400.0,
+    "price_mismatch": false,
+    "chart_prev_close": 93900.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -97605,
+      "inst": 247989,
+      "person": -149612
+     },
+     {
+      "date": "20261214",
+      "foreign": 46865,
+      "inst": 58586,
+      "person": -108792
+     },
+     {
+      "date": "20261211",
+      "foreign": 122010,
+      "inst": -9834,
+      "person": -113283
+     },
+     {
+      "date": "20261210",
+      "foreign": 74074,
+      "inst": 349683,
+      "person": -429118
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "012450",
+    "name": "한화에어로스페이스",
+    "sector": "운송장비·부품",
+    "close": 656000.0,
+    "prev_close": 675000.0,
+    "chg": -2.81,
+    "open": 667000.0,
+    "high": 670000.0,
+    "low": 635000.0,
+    "volume": 67267,
+    "turnover_eok": 438.5,
+    "mcap_eok": 338256.0,
+    "per": "22.96",
+    "pbr": "3.48",
+    "low52": 567000.0,
+    "low52_date": "20261123",
+    "high52": 1655000.0,
+    "high52_date": "20260304",
+    "vs_low52_pct": 15.7,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 656000.0,
+    "price_mismatch": false,
+    "chart_prev_close": 675000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -15382,
+      "inst": 4635,
+      "person": 10650
+     },
+     {
+      "date": "20261214",
+      "foreign": -2582,
+      "inst": 902,
+      "person": 1488
+     },
+     {
+      "date": "20261211",
+      "foreign": 42869,
+      "inst": -46412,
+      "person": 2968
+     },
+     {
+      "date": "20261210",
+      "foreign": 34465,
+      "inst": -33939,
+      "person": -764
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "064350",
+    "name": "현대로템",
+    "sector": "운송장비·부품",
+    "close": 67900.0,
+    "prev_close": 69000.0,
+    "chg": -1.59,
+    "open": 68000.0,
+    "high": 68000.0,
+    "low": 65200.0,
+    "volume": 145447,
+    "turnover_eok": 96.8,
+    "mcap_eok": 74108.0,
+    "per": "9.62",
+    "pbr": "2.41",
+    "low52": 56700.0,
+    "low52_date": "20261123",
+    "high52": 282000.0,
+    "high52_date": "20260430",
+    "vs_low52_pct": 19.8,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 67900.0,
+    "price_mismatch": false,
+    "chart_prev_close": 69000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -89285,
+      "inst": 26876,
+      "person": 61420
+     },
+     {
+      "date": "20261214",
+      "foreign": 28391,
+      "inst": 30373,
+      "person": -56945
+     },
+     {
+      "date": "20261211",
+      "foreign": -182218,
+      "inst": 182818,
+      "person": -923
+     },
+     {
+      "date": "20261210",
+      "foreign": -2793,
+      "inst": -61835,
+      "person": 65084
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "267260",
+    "name": "HD현대일렉트릭",
+    "sector": "전기·전자",
+    "close": 527000.0,
+    "prev_close": 507000.0,
+    "chg": 3.94,
+    "open": 493000.0,
+    "high": 528000.0,
+    "low": 490500.0,
+    "volume": 111940,
+    "turnover_eok": 575.3,
+    "mcap_eok": 189968.0,
+    "per": "25.93",
+    "pbr": "9.35",
+    "low52": 346000.0,
+    "low52_date": "20261106",
+    "high52": 1430000.0,
+    "high52_date": "20260507",
+    "vs_low52_pct": 52.3,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 527000.0,
+    "price_mismatch": false,
+    "chart_prev_close": 507000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -78236,
+      "inst": 80454,
+      "person": -1900
+     },
+     {
+      "date": "20261214",
+      "foreign": 1900,
+      "inst": -4753,
+      "person": 3036
+     },
+     {
+      "date": "20261211",
+      "foreign": -143990,
+      "inst": 181453,
+      "person": -36707
+     },
+     {
+      "date": "20261210",
+      "foreign": -30109,
+      "inst": 40035,
+      "person": -9851
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "010120",
+    "name": "LS ELECTRIC",
+    "sector": "전기·전자",
+    "close": 147400.0,
+    "prev_close": 145600.0,
+    "chg": 1.24,
+    "open": 142000.0,
+    "high": 149200.0,
+    "low": 139400.0,
+    "volume": 299201,
+    "turnover_eok": 435.7,
+    "mcap_eok": 221100.0,
+    "per": "77.13",
+    "pbr": "10.59",
+    "low52": 105000.0,
+    "low52_date": "20261123",
+    "high52": 907000.0,
+    "high52_date": "20260320",
+    "vs_low52_pct": 40.4,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 147400.0,
+    "price_mismatch": false,
+    "chart_prev_close": 145600.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": 14958,
+      "inst": 42787,
+      "person": -60421
+     },
+     {
+      "date": "20261214",
+      "foreign": 24780,
+      "inst": -11721,
+      "person": -10519
+     },
+     {
+      "date": "20261211",
+      "foreign": 23156,
+      "inst": -106523,
+      "person": 81247
+     },
+     {
+      "date": "20261210",
+      "foreign": -114286,
+      "inst": 34142,
+      "person": 76025
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "298040",
+    "name": "효성중공업",
+    "sector": "전기·전자",
+    "close": 2134000.0,
+    "prev_close": 2078000.0,
+    "chg": 2.69,
+    "open": 2021000.0,
+    "high": 2186000.0,
+    "low": 2000000.0,
+    "volume": 26892,
+    "turnover_eok": 568.9,
+    "mcap_eok": 198986.0,
+    "per": "38.27",
+    "pbr": "8.45",
+    "low52": 1489000.0,
+    "low52_date": "20261106",
+    "high52": 4742000.0,
+    "high52_date": "20260507",
+    "vs_low52_pct": 43.3,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 2135000.0,
+    "price_mismatch": true,
+    "chart_prev_close": 2078000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": 4447,
+      "inst": -2035,
+      "person": -1650
+     },
+     {
+      "date": "20261214",
+      "foreign": -6478,
+      "inst": -345,
+      "person": 6776
+     },
+     {
+      "date": "20261211",
+      "foreign": 12974,
+      "inst": -18216,
+      "person": 5269
+     },
+     {
+      "date": "20261210",
+      "foreign": -216,
+      "inst": 5708,
+      "person": -5538
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "009540",
+    "name": "HD한국조선해양",
+    "sector": "금융",
+    "close": 251500.0,
+    "prev_close": 258000.0,
+    "chg": -2.52,
+    "open": 254500.0,
+    "high": 257500.0,
+    "low": 247500.0,
+    "volume": 50581,
+    "turnover_eok": 126.7,
+    "mcap_eok": 177994.0,
+    "per": "8.21",
+    "pbr": "1.34",
+    "low52": 212000.0,
+    "low52_date": "20261123",
+    "high52": 488000.0,
+    "high52_date": "20260511",
+    "vs_low52_pct": 18.6,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 251500.0,
+    "price_mismatch": false,
+    "chart_prev_close": 258000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -247601,
+      "inst": 264455,
+      "person": -16846
+     },
+     {
+      "date": "20261214",
+      "foreign": -82858,
+      "inst": 88623,
+      "person": -5674
+     },
+     {
+      "date": "20261211",
+      "foreign": -30324,
+      "inst": 39513,
+      "person": -9224
+     },
+     {
+      "date": "20261210",
+      "foreign": 19006,
+      "inst": -27181,
+      "person": 7866
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "042660",
+    "name": "한화오션",
+    "sector": "운송장비·부품",
+    "close": 51600.0,
+    "prev_close": 51000.0,
+    "chg": 1.18,
+    "open": 50100.0,
+    "high": 51700.0,
+    "low": 48850.0,
+    "volume": 339205,
+    "turnover_eok": 171.3,
+    "mcap_eok": 158109.0,
+    "per": "12.69",
+    "pbr": "2.56",
+    "low52": 39500.0,
+    "low52_date": "20261123",
+    "high52": 154800.0,
+    "high52_date": "20260303",
+    "vs_low52_pct": 30.6,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 51600.0,
+    "price_mismatch": false,
+    "chart_prev_close": 51000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -136355,
+      "inst": 90015,
+      "person": 44739
+     },
+     {
+      "date": "20261214",
+      "foreign": -8614,
+      "inst": 33165,
+      "person": -22446
+     },
+     {
+      "date": "20261211",
+      "foreign": -398221,
+      "inst": 295646,
+      "person": 103003
+     },
+     {
+      "date": "20261210",
+      "foreign": -945058,
+      "inst": 881134,
+      "person": 65387
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "010140",
+    "name": "삼성중공업",
+    "sector": "운송장비·부품",
+    "close": 15250.0,
+    "prev_close": 15540.0,
+    "chg": -1.87,
+    "open": 15210.0,
+    "high": 15260.0,
+    "low": 14870.0,
+    "volume": 1553909,
+    "turnover_eok": 233.6,
+    "mcap_eok": 134200.0,
+    "per": "24.60",
+    "pbr": "3.14",
+    "low52": 13530.0,
+    "low52_date": "20261125",
+    "high52": 35350.0,
+    "high52_date": "20260423",
+    "vs_low52_pct": 12.7,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 15250.0,
+    "price_mismatch": false,
+    "chart_prev_close": 15540.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -280140,
+      "inst": 213673,
+      "person": 56620
+     },
+     {
+      "date": "20261214",
+      "foreign": -100127,
+      "inst": -187307,
+      "person": 291410
+     },
+     {
+      "date": "20261211",
+      "foreign": -117148,
+      "inst": 190225,
+      "person": -67677
+     },
+     {
+      "date": "20261210",
+      "foreign": 1035169,
+      "inst": -1044342,
+      "person": 14341
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "207940",
+    "name": "삼성바이오로직스",
+    "sector": "제약",
+    "close": 1394000.0,
+    "prev_close": 1425000.0,
+    "chg": -2.18,
+    "open": 1411000.0,
+    "high": 1420000.0,
+    "low": 1366000.0,
+    "volume": 29589,
+    "turnover_eok": 409.1,
+    "mcap_eok": 676940.0,
+    "per": "52.90",
+    "pbr": "8.72",
+    "low52": 1150000.0,
+    "low52_date": "20261015",
+    "high52": 1987000.0,
+    "high52_date": "20260115",
+    "vs_low52_pct": 21.2,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 1394000.0,
+    "price_mismatch": false,
+    "chart_prev_close": 1425000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -21745,
+      "inst": 6491,
+      "person": 14397
+     },
+     {
+      "date": "20261214",
+      "foreign": 4433,
+      "inst": 15591,
+      "person": -18907
+     },
+     {
+      "date": "20261211",
+      "foreign": 1338,
+      "inst": 5509,
+      "person": -6985
+     },
+     {
+      "date": "20261210",
+      "foreign": -1082,
+      "inst": 11525,
+      "person": -10989
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "068270",
+    "name": "셀트리온",
+    "sector": "제약",
+    "close": 214500.0,
+    "prev_close": 215000.0,
+    "chg": -0.23,
+    "open": 212000.0,
+    "high": 215000.0,
+    "low": 206000.0,
+    "volume": 223631,
+    "turnover_eok": 472.0,
+    "mcap_eok": 497917.0,
+    "per": "50.61",
+    "pbr": "2.87",
+    "low52": 158500.0,
+    "low52_date": "20260608",
+    "high52": 251000.0,
+    "high52_date": "20260224",
+    "vs_low52_pct": 35.3,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 214500.0,
+    "price_mismatch": false,
+    "chart_prev_close": 215000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -144882,
+      "inst": -13093,
+      "person": 155405
+     },
+     {
+      "date": "20261214",
+      "foreign": 133770,
+      "inst": 65180,
+      "person": -198415
+     },
+     {
+      "date": "20261211",
+      "foreign": 44749,
+      "inst": -6159,
+      "person": -39474
+     },
+     {
+      "date": "20261210",
+      "foreign": 114878,
+      "inst": -83877,
+      "person": -29344
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "042700",
+    "name": "한미반도체",
+    "sector": "기계·장비",
+    "close": 171200.0,
+    "prev_close": 162900.0,
+    "chg": 5.1,
+    "open": 157200.0,
+    "high": 171400.0,
+    "low": 157200.0,
+    "volume": 476941,
+    "turnover_eok": 792.3,
+    "mcap_eok": 163174.0,
+    "per": "76.67",
+    "pbr": "23.52",
+    "low52": 114700.0,
+    "low52_date": "20251219",
+    "high52": 426000.0,
+    "high52_date": "20260512",
+    "vs_low52_pct": 49.3,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 171200.0,
+    "price_mismatch": false,
+    "chart_prev_close": 162900.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -29840,
+      "inst": -568,
+      "person": 28008
+     },
+     {
+      "date": "20261214",
+      "foreign": 87818,
+      "inst": 74722,
+      "person": -160268
+     },
+     {
+      "date": "20261211",
+      "foreign": -227215,
+      "inst": -9838,
+      "person": 233450
+     },
+     {
+      "date": "20261210",
+      "foreign": -321833,
+      "inst": 7562,
+      "person": 308875
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "058470",
+    "name": "리노공업",
+    "sector": "전기·전자",
+    "close": 52800.0,
+    "prev_close": 52400.0,
+    "chg": 0.76,
+    "open": 51000.0,
+    "high": 53200.0,
+    "low": 50700.0,
+    "volume": 178204,
+    "turnover_eok": 92.2,
+    "mcap_eok": 40240.0,
+    "per": "0.00",
+    "pbr": "0.00",
+    "low52": 43150.0,
+    "low52_date": "20261123",
+    "high52": 129000.0,
+    "high52_date": "20260423",
+    "vs_low52_pct": 22.4,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 52800.0,
+    "price_mismatch": false,
+    "chart_prev_close": 52400.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -18280,
+      "inst": 17335,
+      "person": 525
+     },
+     {
+      "date": "20261214",
+      "foreign": 77835,
+      "inst": -18135,
+      "person": -59478
+     },
+     {
+      "date": "20261211",
+      "foreign": 47056,
+      "inst": -160776,
+      "person": 118572
+     },
+     {
+      "date": "20261210",
+      "foreign": -730426,
+      "inst": 931421,
+      "person": -197774
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "373220",
+    "name": "LG에너지솔루션",
+    "sector": "전기·전자",
+    "close": 360000.0,
+    "prev_close": 348500.0,
+    "chg": 3.3,
+    "open": 343000.0,
+    "high": 362500.0,
+    "low": 339500.0,
+    "volume": 171285,
+    "turnover_eok": 607.3,
+    "mcap_eok": 842400.0,
+    "per": "-78.52",
+    "pbr": "4.17",
+    "low52": 286000.0,
+    "low52_date": "20261123",
+    "high52": 497500.0,
+    "high52_date": "20260602",
+    "vs_low52_pct": 25.9,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 360000.0,
+    "price_mismatch": false,
+    "chart_prev_close": 348500.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -17723,
+      "inst": 31280,
+      "person": -13498
+     },
+     {
+      "date": "20261214",
+      "foreign": -41502,
+      "inst": 79610,
+      "person": -37903
+     },
+     {
+      "date": "20261211",
+      "foreign": 37418,
+      "inst": -40000,
+      "person": 2937
+     },
+     {
+      "date": "20261210",
+      "foreign": 18152,
+      "inst": 17634,
+      "person": -35732
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "006400",
+    "name": "삼성SDI",
+    "sector": "전기·전자",
+    "close": 485000.0,
+    "prev_close": 477000.0,
+    "chg": 1.68,
+    "open": 465500.0,
+    "high": 488000.0,
+    "low": 458000.0,
+    "volume": 288005,
+    "turnover_eok": 1374.0,
+    "mcap_eok": 390840.0,
+    "per": "-58.26",
+    "pbr": "1.78",
+    "low52": 259000.0,
+    "low52_date": "20260102",
+    "high52": 723000.0,
+    "high52_date": "20260430",
+    "vs_low52_pct": 87.3,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 485000.0,
+    "price_mismatch": false,
+    "chart_prev_close": 477000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -143508,
+      "inst": 5040,
+      "person": 136007
+     },
+     {
+      "date": "20261214",
+      "foreign": 80357,
+      "inst": 71661,
+      "person": -152423
+     },
+     {
+      "date": "20261211",
+      "foreign": -1547,
+      "inst": -52097,
+      "person": 54635
+     },
+     {
+      "date": "20261210",
+      "foreign": 355472,
+      "inst": -328779,
+      "person": -25999
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "052690",
+    "name": "한전기술",
+    "sector": "일반서비스",
+    "close": 78600.0,
+    "prev_close": 76100.0,
+    "chg": 3.29,
+    "open": 74700.0,
+    "high": 79000.0,
+    "low": 74400.0,
+    "volume": 100063,
+    "turnover_eok": 77.5,
+    "mcap_eok": 30041.0,
+    "per": "35.18",
+    "pbr": "4.78",
+    "low52": 58300.0,
+    "low52_date": "20261123",
+    "high52": 198000.0,
+    "high52_date": "20260416",
+    "vs_low52_pct": 34.8,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 78600.0,
+    "price_mismatch": false,
+    "chart_prev_close": 76100.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": 28478,
+      "inst": -24425,
+      "person": -4089
+     },
+     {
+      "date": "20261214",
+      "foreign": 33418,
+      "inst": -21252,
+      "person": -12088
+     },
+     {
+      "date": "20261211",
+      "foreign": 121941,
+      "inst": -151088,
+      "person": 29104
+     },
+     {
+      "date": "20261210",
+      "foreign": -23534,
+      "inst": 20731,
+      "person": 2764
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "003230",
+    "name": "삼양식품",
+    "sector": "음식료·담배",
+    "close": 1193000.0,
+    "prev_close": 1203000.0,
+    "chg": -0.83,
+    "open": 1200000.0,
+    "high": 1200000.0,
+    "low": 1173000.0,
+    "volume": 10741,
+    "turnover_eok": 127.3,
+    "mcap_eok": 89869.0,
+    "per": "23.08",
+    "pbr": "7.16",
+    "low52": 981000.0,
+    "low52_date": "20260309",
+    "high52": 1557000.0,
+    "high52_date": "20260828",
+    "vs_low52_pct": 21.6,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 1193000.0,
+    "price_mismatch": false,
+    "chart_prev_close": 1203000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -10175,
+      "inst": 2098,
+      "person": 7826
+     },
+     {
+      "date": "20261214",
+      "foreign": -557,
+      "inst": -2561,
+      "person": 3019
+     },
+     {
+      "date": "20261211",
+      "foreign": -53,
+      "inst": 5463,
+      "person": -5766
+     },
+     {
+      "date": "20261210",
+      "foreign": -4459,
+      "inst": 8294,
+      "person": -4036
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "090430",
+    "name": "아모레퍼시픽",
+    "sector": "화학",
+    "close": 138700.0,
+    "prev_close": 141600.0,
+    "chg": -2.05,
+    "open": 141600.0,
+    "high": 143400.0,
+    "low": 136800.0,
+    "volume": 59947,
+    "turnover_eok": 83.3,
+    "mcap_eok": 81129.0,
+    "per": "40.64",
+    "pbr": "1.76",
+    "low52": 94000.0,
+    "low52_date": "20260626",
+    "high52": 169000.0,
+    "high52_date": "20260209",
+    "vs_low52_pct": 47.6,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 138700.0,
+    "price_mismatch": false,
+    "chart_prev_close": 141600.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -25064,
+      "inst": 18364,
+      "person": 6517
+     },
+     {
+      "date": "20261214",
+      "foreign": -25931,
+      "inst": 45030,
+      "person": -19111
+     },
+     {
+      "date": "20261211",
+      "foreign": -5059,
+      "inst": 8026,
+      "person": -2264
+     },
+     {
+      "date": "20261210",
+      "foreign": 32277,
+      "inst": -14235,
+      "person": -18171
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "005380",
+    "name": "현대차",
+    "sector": "운송장비·부품",
+    "close": 265000.0,
+    "prev_close": 269000.0,
+    "chg": -1.49,
+    "open": 263500.0,
+    "high": 265500.0,
+    "low": 259000.0,
+    "volume": 203426,
+    "turnover_eok": 533.0,
+    "mcap_eok": 539186.0,
+    "per": "7.50",
+    "pbr": "0.60",
+    "low52": 240500.0,
+    "low52_date": "20261123",
+    "high52": 783000.0,
+    "high52_date": "20260601",
+    "vs_low52_pct": 10.2,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 265000.0,
+    "price_mismatch": false,
+    "chart_prev_close": 269000.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -49155,
+      "inst": 37504,
+      "person": 11112
+     },
+     {
+      "date": "20261214",
+      "foreign": -80150,
+      "inst": 42567,
+      "person": 42525
+     },
+     {
+      "date": "20261211",
+      "foreign": -208035,
+      "inst": 224975,
+      "person": -15263
+     },
+     {
+      "date": "20261210",
+      "foreign": -1165,
+      "inst": -66448,
+      "person": 68652
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   },
+   {
+    "code": "000270",
+    "name": "기아",
+    "sector": "운송장비·부품",
+    "close": 96400.0,
+    "prev_close": 98900.0,
+    "chg": -2.53,
+    "open": 96800.0,
+    "high": 97400.0,
+    "low": 94700.0,
+    "volume": 314115,
+    "turnover_eok": 300.7,
+    "mcap_eok": 376358.0,
+    "per": "5.04",
+    "pbr": "0.61",
+    "low52": 83800.0,
+    "low52_date": "20261123",
+    "high52": 212500.0,
+    "high52_date": "20260227",
+    "vs_low52_pct": 15.0,
+    "new_low52": false,
+    "flags": {
+     "temp_stop": "N",
+     "warn_code": "00",
+     "caution": "N",
+     "short_over": "N",
+     "managed": "N"
+    },
+    "chart_date": "20261216",
+    "chart_close": 96400.0,
+    "price_mismatch": false,
+    "chart_prev_close": 98900.0,
+    "investor": [
+     {
+      "date": "20261216",
+      "foreign": 0,
+      "inst": 0,
+      "person": 0
+     },
+     {
+      "date": "20261215",
+      "foreign": -398305,
+      "inst": 420974,
+      "person": -21842
+     },
+     {
+      "date": "20261214",
+      "foreign": -68209,
+      "inst": 155917,
+      "person": -86878
+     },
+     {
+      "date": "20261211",
+      "foreign": -159088,
+      "inst": 201160,
+      "person": -42664
+     },
+     {
+      "date": "20261210",
+      "foreign": -99164,
+      "inst": 50738,
+      "person": 49674
+     }
+    ],
+    "foreign_streak": 0,
+    "inst_streak": 0
+   }
+  ]
+ }
+}
