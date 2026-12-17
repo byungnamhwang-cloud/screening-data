@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-18",
+ "generated_at": "2026-12-18T00:24:19+09:00",
+ "source": "KIS Open API (KRX 정규장)",
+ "indices": {
+  "KOSPI": {
+   "close": 5153.66,
+   "chg": 2.26
+  },
+  "KOSDAQ": {
+   "close": 743.46,
+   "chg": 1.49
+  }
+ },
+ "market_open": false,
+ "candidates": []
+}
